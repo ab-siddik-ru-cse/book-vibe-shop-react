@@ -1,18 +1,24 @@
-import { StrictMode } from 'react'
+import { Component, StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import { createBrowserRouter, RouterProvider } from 'react-router'
-import Navbar from './components/NavBar';
+import Layout from './components/Layout';
+import Hero from './components/Hero';
+import Error from './components/Error';
 
 const router = createBrowserRouter([
 
   {
     path: '/',
-    Component: Navbar
-  },
-  {
-    path: '/about',
-    element: 'About'
+    Component: Layout,
+    children:[
+      {
+        index:'true',
+        Component: Hero,
+      },
+    ],
+    
+    errorElement:<Error/>
   },
 
 ]);
